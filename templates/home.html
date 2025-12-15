@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h1>Hello, World!</h1>
+  <p>Welcome to your first Flask app using Jinja2 templates.</p>
+
+  <section class="card">
+    <h2>Quick Links</h2>
+    <ul>
+      <li><a href="{{ url_for('about') }}">Go to About</a></li>
+    </ul>
+  </section>
+{% endblock %}

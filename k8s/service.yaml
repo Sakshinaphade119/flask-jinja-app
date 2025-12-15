@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-jinja-app
+  namespace: flask-app
+  labels:
+    app: flask-jinja-app
+spec:
+  type: ClusterIP
+  selector:
+    app: flask-jinja-app
+  ports:
+    - name: http
+      port: 80

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-jinja-app
+  namespace: flask-app
+  labels:
+    app: flask-jinja-app
+spec:
+  replicas: 2
+  selector:
+    matchlabels:
+      app: flask-jinja-app
+    template:
+      metadata:
+        labels:
+          app: flask-jinja-app
+      spec:
+        containers:
+          - name: flask-jinja-app
+            image: ssuhasna/flask-jinja-app:latest
+            imagepullPolicy: IfNotPresent
+            env:
+              - name: PORT
+                valueFrom:
+                  configMapKeyRef:
+                    name: flask-jinja-app-config
+                    key: PORT
+              - name: DEBUG
+                valueFrom:
+                  configMapKeyRef:
+                    name: flask-jinja-app-config
+                    key: DEBUG
+            ports:
+              - containerPort: 5000
+            readinessProbe:
+              httpGet:
+                path: /
+                port: 5000
+              initalDelaySecounds: 5
+              periodSeconds: 10
+            livenessProbe:
+              httpGet:
+                path: /
+                port: 5000
+              initalDelaySeconds: 15
+              periodSeconds: 20
+            resources:
+              requests:
+                cpu: "100m"
+                memory: "128Mi"
+              limits:
+                cpu: "500m"
